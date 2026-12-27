@@ -3,46 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ProOS: document review for professionals who bill for reading</title>
-<meta name="description" content="One price for the whole document, $39 to $249 by length, the first one free, no subscription. A review with the clause and page, and a certificate anyone can verify.">
+<title>ProOS pricing: $39 to $249 a document, the first one free</title>
+<meta name="description" content="One price for the whole document, by length: $39 to $249. The first document is free, one per firm, up to 500 pages, no card.">
 <style>
-  :root{--navy:#0f172a;--navy2:#16213a;--gold:#c9a961;--ink:#111827;--muted:#5b6472;--line:#e3e6ec;--bg:#fbfaf7}
+  :root{--navy:#0f172a;--gold:#c9a961;--ink:#111827;--muted:#5b6472;--line:#e3e6ec;--bg:#fbfaf7}
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
   a{color:#0b5cad}
   .wrap{max-width:980px;margin:0 auto;padding:0 22px}
   header.top{background:var(--navy);color:#fff;padding:14px 0}
   header.top .wrap{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-  .brand{font-weight:700;letter-spacing:.02em;font-size:20px}
+  .brand{font-weight:700;font-size:20px}
   .brand span{color:var(--gold)}
   .tag{color:#c8cfdb;font-size:14px}
-  .hero{background:var(--navy);color:#fff;padding:46px 0 54px}
-  .hero h1{font-size:38px;line-height:1.18;margin:0 0 18px;max-width:820px}
+  .hero{background:var(--navy);color:#fff;padding:44px 0 50px}
+  .hero h1{font-size:36px;line-height:1.18;margin:0 0 18px;max-width:820px}
   .hero p{font-size:18px;color:#dde3ec;max-width:760px;margin:0 0 14px}
   .fine{font-size:14px;color:#aeb8c8}
   .cta{display:inline-block;background:var(--gold);color:#1b1608;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:6px;margin:16px 12px 0 0}
   .cta.ghost{background:transparent;color:#fff;border:1px solid #4a5670;font-weight:600}
-  section{padding:40px 0;border-bottom:1px solid var(--line)}
+  section{padding:38px 0;border-bottom:1px solid var(--line)}
   h2{font-size:26px;margin:0 0 18px}
   h3{font-size:19px;margin:0 0 8px}
   .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
   .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px}
-  .card p{margin:0;color:#2b3441}
+  .card p{margin:0 0 10px;color:#2b3441}
+  .card p:last-child{margin-bottom:0}
   table.prices{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
   table.prices th,table.prices td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
   table.prices th{background:#f3f4f7;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#4b5563}
-  table.prices td.price{font-weight:700;white-space:nowrap}
+  table.prices td.price{font-weight:700;white-space:nowrap;font-size:18px}
   table.prices tr:last-child td{border-bottom:none}
   .band{font-weight:600}
   .banddesc{color:var(--muted);font-size:14px}
-  .buy{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:6px;white-space:nowrap}
-  .buy.free{background:#e9edf3;color:#1b2333}
-  .tax{font-size:13px;color:var(--muted);margin:10px 0 0}
-  .note{background:#fff8e6;border:1px solid #f0dca8;border-radius:8px;padding:14px 16px;font-size:14px;color:#4a3c12}
-  footer{background:var(--navy);color:#c8cfdb;padding:34px 0 46px;font-size:14px}
+  .small{font-size:13px;color:var(--muted)}
+  .btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:6px;font-size:16px}
+  .btn.secondary{background:#e9edf3;color:#1b2333;font-weight:600;padding:13px 20px;font-size:15px}
+  .center{text-align:center}
+  details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:10px}
+  summary{cursor:pointer}
+  footer{background:var(--navy);color:#c8cfdb;padding:32px 0 44px;font-size:14px}
   footer a{color:#e7d6a8}
   footer p{margin:0 0 10px}
-  ul.tight{margin:8px 0 0;padding-left:20px}
 </style>
 </head>
 <body>
@@ -56,11 +58,11 @@
 
 <div class="hero">
   <div class="wrap">
-    <h1>A document goes in. A review, a priced fee and a signed certificate come out.</h1>
-    <p>ProOS is the working loop for professionals who bill for reading: upload the contract, see what a careful reviewer would flag, pay one price for the whole document by length, $39 to $249 with the first one free, and hand your client a certificate anyone can verify.</p>
+    <h1>One price for the whole document.</h1>
+    <p>Send one contract and get the risks with the clause and page each one sits on. $39 to $249 by length, the first document free, no subscription. One price for the whole document, whatever its length inside the band.</p>
     <p class="fine">Not a law firm. AI assists in drafting only.</p>
-    <a class="cta" href="#pricing">See the price for your document</a>
-    <a class="cta ghost" href="https://proos-production.up.railway.app/sample">See a finished review</a>
+    <a class="cta" href="#buy">Buy a review</a>
+    <a class="cta ghost" href="https://proos-production.up.railway.app/ui">Open the workspace</a>
   </div>
 </div>
 
@@ -80,6 +82,46 @@
         <p>Every review can be issued as a PDF certificate and a W3C verifiable credential signed with ES256, at every band including the free first document. It records that this review was produced for that document, at that fee, at that time, and that the record has not changed since, so a client can check it without calling you.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>The bands</h2>
+    <table class="prices">
+      <thead>
+        <tr><th>Band</th><th>Price</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="band">First document</div><div class="banddesc">One per firm &middot; any length up to 500 pages &middot; full review and certificate &middot; no card</div></td>
+          <td class="price">$0</td>
+        </tr>
+        <tr>
+          <td><div class="band">Up to 15 pages</div><div class="banddesc">NDAs, short letters of engagement, one-page specs</div></td>
+          <td class="price">$39</td>
+        </tr>
+        <tr>
+          <td><div class="band">16 to 50 pages</div><div class="banddesc">Most service agreements and vendor contracts</div></td>
+          <td class="price">$79</td>
+        </tr>
+        <tr>
+          <td><div class="band">51 to 150 pages</div><div class="banddesc">Longer MSAs, leases, statements of work</div></td>
+          <td class="price">$149</td>
+        </tr>
+        <tr>
+          <td><div class="band">151 to 500 pages</div><div class="banddesc">Full contract packs, the 500-page cap</div></td>
+          <td class="price">$249</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:12px">US buyers in most states see state sales tax added at checkout; the total is shown before you pay.</p>
+    <p style="margin-top:18px">Upload only a public, published or non-sensitive document. Do not upload a document that contains personal or patient information, client files or anything that identifies a real person.</p>
+
+    <h3 style="margin-top:26px">How the ladder works</h3>
+    <p>One contract, one price, whatever the length inside the band. The bands exist because a 200-page agreement takes longer to read than a 5-page one. Nothing renews, nothing expires, and there is no monthly bill.</p>
+    <p>Sending a large volume? Write to <a href="mailto:meritsmith.hq@gmail.com">meritsmith.hq@gmail.com</a> and we will price it as documents at these same bands, confirmed before any work starts. There is no plan to buy and nothing renews.</p>
+    <p>The first document is free, one per firm, up to 500 pages. Pages past 500 become a second document at its own band price, quoted before we start.</p>
   </div>
 </section>
 
@@ -103,95 +145,46 @@
   </div>
 </section>
 
-<section id="pricing">
+<section>
   <div class="wrap">
-    <h2>One price for the whole document.</h2>
-    <p>Send one contract and get the risks with the clause and page each one sits on. $39 to $249 by length, the first document free, no subscription. One price for the whole document, whatever its length inside the band.</p>
-
-    <table class="prices">
-      <thead>
-        <tr><th>Band</th><th>Price</th><th></th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><div class="band">First document</div><div class="banddesc">One per firm &middot; any length up to 500 pages &middot; full review and certificate &middot; no card</div></td>
-          <td class="price">$0</td>
-          <td><a class="buy free" href="https://proos-production.up.railway.app/ui">Start the free review</a></td>
-        </tr>
-        <tr>
-          <td><div class="band">Up to 15 pages</div><div class="banddesc">NDAs, short letters of engagement, one-page specs</div></td>
-          <td class="price">$39</td>
-          <td><a class="buy" href="https://www.checkout-ds24.com/product/802959">Buy &mdash; $39</a></td>
-        </tr>
-        <tr>
-          <td><div class="band">16 to 50 pages</div><div class="banddesc">Most service agreements and vendor contracts</div></td>
-          <td class="price">$79</td>
-          <td><a class="buy" href="https://www.checkout-ds24.com/product/802959">Buy &mdash; $79</a></td>
-        </tr>
-        <tr>
-          <td><div class="band">51 to 150 pages</div><div class="banddesc">Longer MSAs, leases, statements of work</div></td>
-          <td class="price">$149</td>
-          <td><a class="buy" href="https://www.checkout-ds24.com/product/802959">Buy &mdash; $149</a></td>
-        </tr>
-        <tr>
-          <td><div class="band">151 to 500 pages</div><div class="banddesc">Full contract packs, the 500-page cap</div></td>
-          <td class="price">$249</td>
-          <td><a class="buy" href="https://www.checkout-ds24.com/product/802959">Buy &mdash; $249</a></td>
-        </tr>
-      </tbody>
-    </table>
-    <p class="tax">Prices are in US dollars. Any sales tax or VAT is added at checkout by Digistore24. Nothing renews and nothing expires.</p>
-
-    <p style="margin-top:22px">Every purchase is covered by a 60-day money-back guarantee. Paid orders are sold and processed by Digistore24 as the reseller and merchant of record: the terms of service set out what that means.</p>
-    <p>Upload only a public, published or non-sensitive document. Do not upload a document that contains personal or patient information, client files or anything that identifies a real person.</p>
+    <h2>Questions</h2>
+    <details><summary><strong>What counts as a document?</strong></summary><p class="small">One contract, one price, whatever the length inside its band, up to the 500-page cap. Pages past 500 become a second document at its own band price, quoted before we start.</p></details>
+    <details><summary><strong>Can ProOS staff read my document?</strong></summary><p class="small">The server reads a document to extract its text, encrypts that text with AES-256, keeps only the ciphertext in memory and never writes the plaintext to disk. It decrypts in memory for the review you ask for, then wipes it. The text is sent to Google's Gemini API to produce the review, under Google's own terms for that API.</p></details>
+    <details><summary><strong>What is the certificate?</strong></summary><p class="small">A signed compliance certificate (PDF) plus a W3C Verifiable Credential (ES256) anyone can verify with our public key &mdash; included with every review.</p></details>
+    <details><summary><strong>Is the first document really free?</strong></summary><p class="small">Yes: one per firm, any length up to 500 pages, with the full review and the certificate, and no card. Nothing renews and nothing expires.</p></details>
+    <details><summary><strong>What if you cannot read my document?</strong></summary><p class="small">A scan with no text, a password, or something that is not a contract: you pay nothing, and we say why within one business day.</p></details>
+    <details><summary><strong>Do the scanners give legal advice?</strong></summary><p class="small">No. Every response carries <code>heuristic: true</code> and a disclaimer: automated triage, human review required.</p></details>
   </div>
 </section>
 
-<section>
+<section id="buy">
   <div class="wrap">
-    <h2>Refund policy</h2>
-    <p>Every ProOS document review is covered by a 60-day money-back guarantee, counted from the day of the payment.</p>
-    <h3>How to ask for a refund</h3>
-    <p>Write to <a href="mailto:meritsmith.hq@gmail.com">meritsmith.hq@gmail.com</a> from the address the order was placed with, within 60 days of the payment, and say which order it is. No reason is needed.</p>
-    <p>Paid orders are sold by Digistore24 as the reseller and merchant of record, so the money is returned through Digistore24 to the payment method used for the order, and Digistore24's own buyer terms apply to the payment itself.</p>
-    <h3>When there is nothing to refund</h3>
-    <ul class="tight">
-      <li>If a document cannot be read at all, a scan with no text, a password-protected file, or something that is not a contract, nothing is charged for it in the first place.</li>
-      <li>A document that was already reviewed and refunded is not reviewed again under the same guarantee: the refund ends that order, and a new order is a new purchase.</li>
-    </ul>
-    <p style="margin-top:14px">The full policy, including what happens after the 60 days, is at <a href="https://proos-production.up.railway.app/refunds">proos-production.up.railway.app/refunds</a>.</p>
-  </div>
-</section>
+    <div class="card center">
+      <h3>Buy a review</h3>
+      <p>One document, one payment. The review appears in your ProOS account, with the clause and page for every risk and a certificate you can hand to a client. Nothing is shipped and nothing is downloaded from a store: you sign in, upload the document, and read the review there.</p>
+      <p><a class="btn" href="https://www.checkout-ds24.com/product/802959">Buy a review at Digistore24</a></p>
+      <p class="small">Prices are in US dollars and exclude sales tax, which is added at checkout where it applies.</p>
+      <div class="ds24-slot" data-ds24="sales-page-badge"></div>
+    </div>
 
-<section>
-  <div class="wrap">
-    <h2>What a firm asks before it uploads anything</h2>
-    <h3>Is this legal advice?</h3>
-    <p>No. ProOS is not a law firm, no lawyer-client relationship is created by using it, and nothing it produces is legal advice. AI assists in drafting only. The report is produced by AI, checked against the page it quotes, and not reviewed by a human before it is sent.</p>
-    <h3>What happens to the document I upload?</h3>
-    <p>It is held in the server's memory, in encrypted form, and it is not written to disk or to the database. The server reads the PDF to extract its text, encrypts that text with AES-256 to your key, and decrypts it in memory only for the review you ask for. The uploaded file is deleted as soon as its review exists, and anything left in memory is lost when the server restarts or is redeployed.</p>
-    <h3>What if the review is wrong?</h3>
-    <p>Every review states what it read. If a call to the model fails, the pages it covered are recorded as unread and the coverage line says so, so a review of nine pages out of eleven tells you that. Every flag is triage for a person to check, not a finding to rely on, and if the document cannot be read at all you pay nothing.</p>
-    <h3>What is the certificate?</h3>
-    <p>A signed compliance certificate (PDF) plus a W3C Verifiable Credential (ES256) anyone can verify with our public key &mdash; included with every review.</p>
-  </div>
-</section>
+    <div class="card center" style="margin-top:22px">
+      <h3>Book the five-minute demo</h3>
+      <p><a class="btn" href="mailto:meritsmith.hq@gmail.com?subject=ProOS%20demo">Book a demo</a>
+      <a class="btn secondary" href="https://proos-production.up.railway.app/ui">Open the workspace</a></p>
+    </div>
 
-<section>
-  <div class="wrap">
-    <h2>Questions about an order</h2>
-    <p>Write to <a href="mailto:meritsmith.hq@gmail.com">meritsmith.hq@gmail.com</a>. If a document cannot be read at all, a scan with no text, a password, or something that is not a contract: you pay nothing, and we say why within one business day.</p>
-    <p>Read the <a href="https://proos-production.up.railway.app/terms">terms of service</a>, the <a href="https://proos-production.up.railway.app/privacy">privacy policy</a> and the <a href="https://proos-production.up.railway.app/refunds">refund policy</a>.</p>
+    <p style="margin-top:24px">Every purchase is covered by a 60-day money-back guarantee. Paid orders are sold and processed by Digistore24 as the reseller and merchant of record: the terms of service set out what that means. Write to <a href="mailto:meritsmith.hq@gmail.com">meritsmith.hq@gmail.com</a> from the address the order was placed with, within 60 days of the payment, and say which order it is. No reason is needed.</p>
+    <p>Read the <a href="https://proos-production.up.railway.app/terms">terms of service</a>, the <a href="https://proos-production.up.railway.app/refunds">refund policy</a> and the <a href="https://proos-production.up.railway.app/privacy">privacy policy</a>.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p><strong>ProOS</strong> &middot; The Professional's OS</p>
+    <p>ProOS &middot; Not a law firm; AI assists in drafting only.</p>
     <p>Paid orders are sold and processed by Digistore24, which acts as the reseller and merchant of record for those orders: Digistore24 takes the payment, issues the invoice, and handles refunds and chargebacks under its own buyer terms. ProOS does not receive or store card details.</p>
-    <p>The debit will be performed by Digistore24.com.</p>
-    <p>Not a law firm. AI assists in drafting only.</p>
-    <p>Contact: <a href="mailto:meritsmith.hq@gmail.com">meritsmith.hq@gmail.com</a></p>
+    <p>The debit will be performed by Digistore24.com</p>
+    <p>Contact: <a href="mailto:meritsmith.hq@gmail.com">meritsmith.hq@gmail.com</a> &middot; <a href="https://proos-production.up.railway.app/terms">Terms</a> &middot; <a href="https://proos-production.up.railway.app/refunds">Refunds</a> &middot; <a href="https://proos-production.up.railway.app/privacy">Privacy</a></p>
+    <div class="ds24-slot" data-ds24="sales-page-footer"></div>
   </div>
 </footer>
 

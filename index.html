@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ProOS pricing: $39 to $249 a document, the first one free</title>
-<meta name="description" content="One price for the whole document, by length: $39 to $249. The first document is free, one per firm, up to 500 pages, no card.">
+<title>ProOS pricing: $29 for the first review, then $39 to $249 a document</title>
+<meta name="description" content="One price for the whole document, by length: $39 to $249. The first review is $29 for up to 15 pages, one per firm.">
 <style>
   :root{--navy:#0f172a;--gold:#c9a961;--ink:#111827;--muted:#5b6472;--line:#e3e6ec;--bg:#fbfaf7}
   *{box-sizing:border-box}
@@ -59,7 +59,7 @@
 <div class="hero">
   <div class="wrap">
     <h1>One price for the whole document.</h1>
-    <p>Send one contract and get the risks with the clause and page each one sits on. $39 to $249 by length, the first document free, no subscription. One price for the whole document, whatever its length inside the band.</p>
+    <p>Send one contract and get the risks with the clause and page each one sits on. $39 to $249 by length; the first review is $29 for up to 15 pages, one per firm. No subscription. One price for the whole document, whatever its length inside the band.</p>
     <p class="fine">Not a law firm. AI reviews the document; this is not legal advice.</p>
     <a class="cta" href="#buy">Buy a review</a>
     <a class="cta ghost" href="https://proos-production.up.railway.app/ui">Open the workspace</a>
@@ -75,11 +75,11 @@
       </div>
       <div class="card">
         <h3>A fee, not an estimate</h3>
-        <p>One price for the whole document, by length: $39 to $249, the first document free, no subscription.</p>
+        <p>One price for the whole document, by length: $39 to $249. The first review is $29 for up to 15 pages, one per firm. No subscription.</p>
       </div>
       <div class="card">
         <h3>A certificate anyone can check</h3>
-        <p>Every review can be issued as a PDF certificate and a W3C verifiable credential signed with ES256, at every band including the free first document. It records that this review was produced for that document, at that fee, at that time, and that the record has not changed since, so a client can check it without calling you.</p>
+        <p>Every review can be issued as a PDF certificate and a W3C verifiable credential signed with ES256, at every band including the $29 first review. It records that this review was produced for that document, at that fee, at that time, and that the record has not changed since, so a client can check it without calling you.</p>
       </div>
     </div>
   </div>
@@ -94,8 +94,8 @@
       </thead>
       <tbody>
         <tr>
-          <td><div class="band">First document</div><div class="banddesc">One per firm &middot; any length up to 500 pages &middot; full review and certificate &middot; no card</div></td>
-          <td class="price">$0</td>
+          <td><div class="band">First review</div><div class="banddesc">One per firm &middot; up to 15 pages &middot; full review and certificate</div></td>
+          <td class="price">$29</td>
         </tr>
         <tr>
           <td><div class="band">Up to 15 pages</div><div class="banddesc">NDAs, short letters of engagement, one-page specs</div></td>
@@ -121,7 +121,7 @@
     <h3 style="margin-top:26px">How the ladder works</h3>
     <p>One contract, one price, whatever the length inside the band. The bands exist because a 200-page agreement takes longer to read than a 5-page one. Nothing renews, nothing expires, and there is no monthly bill.</p>
     <p>Sending a large volume? Write to <a href="mailto:meritsmith.hq@gmail.com">meritsmith.hq@gmail.com</a> and we will price it as documents at these same bands, confirmed before any work starts. There is no plan to buy and nothing renews.</p>
-    <p>The first document is free, one per firm, up to 500 pages. Pages past 500 become a second document at its own band price, quoted before we start.</p>
+    <p>The first review is $29, one per firm, for a document of up to 15 pages. After that, the band price applies by length. Pages past 500 become a second document at its own band price, quoted before we start.</p>
   </div>
 </section>
 
@@ -159,7 +159,7 @@
     <details><summary><strong>What counts as a document?</strong></summary><p class="small">One contract, one price, whatever the length inside its band, up to the 500-page cap. Pages past 500 become a second document at its own band price, quoted before we start.</p></details>
     <details><summary><strong>Can ProOS staff read my document?</strong></summary><p class="small">The server reads a document to extract its text, encrypts that text with AES-256, keeps only the ciphertext in memory and never writes the plaintext to disk. It decrypts in memory for the review you ask for, then wipes it. The text is sent to Google's Gemini API to produce the review, under Google's own terms for that API.</p></details>
     <details><summary><strong>What is the certificate?</strong></summary><p class="small">A signed compliance certificate (PDF) plus a W3C Verifiable Credential (ES256) anyone can verify with our public key &mdash; included with every review.</p></details>
-    <details><summary><strong>Is the first document really free?</strong></summary><p class="small">Yes: one per firm, any length up to 500 pages, with the full review and the certificate, and no card. Nothing renews and nothing expires.</p></details>
+    <details><summary><strong>What does the first review cost?</strong></summary><p class="small">$29, one per firm, for a document of up to 15 pages, with the full review and the certificate. After that the band price applies by length: $39 up to 15 pages, $79 up to 50, $149 up to 150, $249 up to 500. Nothing renews and nothing expires.</p></details>
     <details><summary><strong>What if you cannot read my document?</strong></summary><p class="small">A scan with no text, a password, or something that is not a contract: you pay nothing, and we say why within one business day.</p></details>
     <details><summary><strong>Do the scanners give legal advice?</strong></summary><p class="small">No. Every response carries <code>heuristic: true</code> and a disclaimer: automated triage, human review required.</p></details>
   </div>

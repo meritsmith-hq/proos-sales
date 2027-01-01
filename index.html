@@ -99,27 +99,27 @@
         <tr>
           <td><div class="band">First review</div><div class="banddesc">One per firm &middot; up to 15 pages &middot; full review and certificate</div></td>
           <td class="price">$29</td>
-          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n4gd45cpdn3mn12zwp65z">Buy</button></td>
+          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n4gd45cpdn3mn12zwp65z" data-band="First review - up to 15 pages - $29">Buy</button></td>
         </tr>
         <tr>
           <td><div class="band">Up to 15 pages</div><div class="banddesc">NDAs, short letters of engagement, one-page specs</div></td>
           <td class="price">$39</td>
-          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n5378ygyztxf4zcwmm0gq">Buy</button></td>
+          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n5378ygyztxf4zcwmm0gq" data-band="Up to 15 pages - $39">Buy</button></td>
         </tr>
         <tr>
           <td><div class="band">16 to 50 pages</div><div class="banddesc">Most service agreements and vendor contracts</div></td>
           <td class="price">$79</td>
-          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n6b238s0b9h51r7x49nrt">Buy</button></td>
+          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n6b238s0b9h51r7x49nrt" data-band="Up to 50 pages - $79">Buy</button></td>
         </tr>
         <tr>
           <td><div class="band">51 to 150 pages</div><div class="banddesc">Longer MSAs, leases, statements of work</div></td>
           <td class="price">$149</td>
-          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n6p5tshyp5b36rv5pkps0">Buy</button></td>
+          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n6p5tshyp5b36rv5pkps0" data-band="Up to 150 pages - $149">Buy</button></td>
         </tr>
         <tr>
           <td><div class="band">151 to 500 pages</div><div class="banddesc">Full contract packs, the 500-page cap</div></td>
           <td class="price">$249</td>
-          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n6zme0kb8ercp55f71jdq">Buy</button></td>
+          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n6zme0kb8ercp55f71jdq" data-band="Up to 500 pages - $249">Buy</button></td>
         </tr>
       </tbody>
     </table>
@@ -178,8 +178,8 @@
     <div class="card center">
       <h3>Buy a review</h3>
       <p>One document, one payment. The review appears in your ProOS account, with the clause and page for every risk and a certificate you can hand to a client. Nothing is shipped and nothing is downloaded from a store: you sign in, upload the document, and read the review there.</p>
-      <p><button class="buy" type="button" data-price="pri_01mb8n4gd45cpdn3mn12zwp65z" style="padding:13px 22px;font-size:16px">Buy the first review &middot; $29</button></p>
-      <p class="small">Card payment opens in a secure checkout. The prices in the table above work the same way - one document, one payment, no subscription.</p>
+      <p><button class="buy" type="button" data-price="pri_01mb8n4gd45cpdn3mn12zwp65z" data-band="First review - up to 15 pages - $29" style="padding:13px 22px;font-size:16px">Order the first review &middot; $29</button></p>
+      <p class="small">Card checkout opens as soon as our payment account is verified. Until then this opens an email to us from the address you want the review on, and we send a payment link for that band - or pay by invoice below. One document, one payment, no subscription.</p>
       <p class="small">Paying by invoice instead? <a href="invoice.html">Ask for one here</a> - a firm can pay by bank transfer, and the review opens when the payment clears.</p>
       <p class="small">Prices are in US dollars and exclude sales tax, which is added at checkout where it applies.</p>
     </div>
@@ -206,10 +206,12 @@
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
 (function () {
+  // Card checkout is wired and ready; it stays off until the payment account is
+  // verified and Paddle will run a live transaction. Flip LIVE to true then.
+  var LIVE = false;
   var TOKEN = "live_c2f52a8a2fbfbea1a5061c65b29";
-  if (!window.Paddle) { return; }
-  Paddle.Initialize({ token: TOKEN });
-  function open(priceId) {
+  function openCheckout(priceId) {
+    if (!window.Paddle) { return false; }
     Paddle.Checkout.open({
       items: [{ priceId: priceId, quantity: 1 }],
       settings: {
@@ -217,12 +219,23 @@
         successUrl: "https://proos-production.up.railway.app/ui?paid=1"
       }
     });
+    return true;
   }
+  function askByEmail(band) {
+    var subject = "ProOS order - " + band;
+    var body = "Hello,\n\nI would like to buy: " + band + ".\n\n"
+      + "The billing address to put on the payment link is:\n\n"
+      + "Document length in pages: \n";
+    window.location.href = "mailto:meritsmith.hq@gmail.com?subject="
+      + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  }
+  if (LIVE && window.Paddle) { Paddle.Initialize({ token: TOKEN }); }
   document.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest("button.buy") : null;
     if (!b) { return; }
     e.preventDefault();
-    open(b.getAttribute("data-price"));
+    if (LIVE && openCheckout(b.getAttribute("data-price"))) { return; }
+    askByEmail(b.getAttribute("data-band") || "a ProOS review");
   });
 })();
 </script>

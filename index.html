@@ -45,6 +45,9 @@
   footer{background:var(--navy);color:#c8cfdb;padding:32px 0 44px;font-size:14px}
   footer a{color:#e7d6a8}
   footer p{margin:0 0 10px}
+  .buycell{text-align:right;white-space:nowrap}
+  button.buy{background:var(--gold);color:#1a1a1a;border:0;border-radius:7px;padding:8px 16px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+  button.buy:hover{filter:brightness(.95)}
 </style>
 </head>
 <body>
@@ -90,28 +93,33 @@
     <h2>The bands</h2>
     <table class="prices">
       <thead>
-        <tr><th>Band</th><th>Price</th></tr>
+        <tr><th>Band</th><th>Price</th><th></th></tr>
       </thead>
       <tbody>
         <tr>
           <td><div class="band">First review</div><div class="banddesc">One per firm &middot; up to 15 pages &middot; full review and certificate</div></td>
           <td class="price">$29</td>
+          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n4gd45cpdn3mn12zwp65z">Buy</button></td>
         </tr>
         <tr>
           <td><div class="band">Up to 15 pages</div><div class="banddesc">NDAs, short letters of engagement, one-page specs</div></td>
           <td class="price">$39</td>
+          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n5378ygyztxf4zcwmm0gq">Buy</button></td>
         </tr>
         <tr>
           <td><div class="band">16 to 50 pages</div><div class="banddesc">Most service agreements and vendor contracts</div></td>
           <td class="price">$79</td>
+          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n6b238s0b9h51r7x49nrt">Buy</button></td>
         </tr>
         <tr>
           <td><div class="band">51 to 150 pages</div><div class="banddesc">Longer MSAs, leases, statements of work</div></td>
           <td class="price">$149</td>
+          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n6p5tshyp5b36rv5pkps0">Buy</button></td>
         </tr>
         <tr>
           <td><div class="band">151 to 500 pages</div><div class="banddesc">Full contract packs, the 500-page cap</div></td>
           <td class="price">$249</td>
+          <td class="buycell"><button class="buy" type="button" data-price="pri_01mb8n6zme0kb8ercp55f71jdq">Buy</button></td>
         </tr>
       </tbody>
     </table>
@@ -170,8 +178,8 @@
     <div class="card center">
       <h3>Buy a review</h3>
       <p>One document, one payment. The review appears in your ProOS account, with the clause and page for every risk and a certificate you can hand to a client. Nothing is shipped and nothing is downloaded from a store: you sign in, upload the document, and read the review there.</p>
-      <p><a class="btn" href="mailto:meritsmith.hq@gmail.com?subject=ProOS%20order">Order a review</a></p>
-      <p class="small">Card checkout on this page opens shortly. Until it does, write to us from the address you want the review on, tell us how long the document is, and we send a payment link for that band.</p>
+      <p><button class="buy" type="button" data-price="pri_01mb8n4gd45cpdn3mn12zwp65z" style="padding:13px 22px;font-size:16px">Buy the first review &middot; $29</button></p>
+      <p class="small">Card payment opens in a secure checkout. The prices in the table above work the same way - one document, one payment, no subscription.</p>
       <p class="small">Paying by invoice instead? <a href="invoice.html">Ask for one here</a> - a firm can pay by bank transfer, and the review opens when the payment clears.</p>
       <p class="small">Prices are in US dollars and exclude sales tax, which is added at checkout where it applies.</p>
     </div>
@@ -195,5 +203,28 @@
   </div>
 </footer>
 
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+(function () {
+  var TOKEN = "live_c2f52a8a2fbfbea1a5061c65b29";
+  if (!window.Paddle) { return; }
+  Paddle.Initialize({ token: TOKEN });
+  function open(priceId) {
+    Paddle.Checkout.open({
+      items: [{ priceId: priceId, quantity: 1 }],
+      settings: {
+        displayMode: "overlay",
+        successUrl: "https://proos-production.up.railway.app/ui?paid=1"
+      }
+    });
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button.buy") : null;
+    if (!b) { return; }
+    e.preventDefault();
+    open(b.getAttribute("data-price"));
+  });
+})();
+</script>
 </body>
 </html>
